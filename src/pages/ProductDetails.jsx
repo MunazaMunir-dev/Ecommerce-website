@@ -47,7 +47,7 @@ function ProductDetails() {
         }
 
         const response = await fetch(
-          `http://localhost:5000/api/products/${id}`
+          `http://https://ecommerce-website-seven-ashen.vercel.app/api/products/${id}`
         );
 
         const data = await response.json();
@@ -88,7 +88,7 @@ function ProductDetails() {
       }
 
       const response = await fetch(
-        `http://localhost:5000/api/reviews/product/${id}`
+        `http://https://ecommerce-website-seven-ashen.vercel.app/api/reviews/product/${id}`
       );
 
       const data = await response.json();
@@ -150,7 +150,7 @@ function ProductDetails() {
       const userId = user._id || user.id;
 
       const response = await fetch(
-        "http://localhost:5000/api/reviews",
+        "http://https://ecommerce-website-seven-ashen.vercel.app/api/reviews",
         {
           method: "POST",
 
@@ -219,7 +219,7 @@ function ProductDetails() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/reviews/${reviewId}`,
+        `http://https://ecommerce-website-seven-ashen.vercel.app/api/reviews/${reviewId}`,
         {
           method: "DELETE",
 

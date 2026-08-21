@@ -22,7 +22,7 @@ function PaymentSuccess() {
 
       try {
         const response = await fetch(
-          `http://localhost:5000/api/payments/verify-payment?session_id=${sessionId}`,
+          `http://https://ecommerce-website-seven-ashen.vercel.app/api/payments/verify-payment?session_id=${sessionId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

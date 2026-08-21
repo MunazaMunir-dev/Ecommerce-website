@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 function AdminOrders() {
   const navigate = useNavigate();
 
-  const API_URL = "http://localhost:5000";
+  const API_URL = "http://https://ecommerce-website-seven-ashen.vercel.app";
 
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);

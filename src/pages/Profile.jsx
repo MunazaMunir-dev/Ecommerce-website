@@ -36,7 +36,7 @@ function Profile() {
 
       try {
         const response = await fetch(
-          "http://localhost:5000/api/auth/profile",
+          "http://https://ecommerce-website-seven-ashen.vercel.app/api/auth/profile",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -84,7 +84,7 @@ function Profile() {
       setSavingProfile(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/profile",
+        "http://https://ecommerce-website-seven-ashen.vercel.app/api/auth/profile",
         {
           method: "PUT",
           headers: {
@@ -159,7 +159,7 @@ function Profile() {
       setChangingPassword(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/change-password",
+        "http://https://ecommerce-website-seven-ashen.vercel.app/api/auth/change-password",
         {
           method: "PUT",
           headers: {

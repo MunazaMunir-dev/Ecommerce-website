@@ -98,7 +98,7 @@ function Navbar() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/orders/my-orders/${userId}`,
+        `http://https://ecommerce-website-seven-ashen.vercel.app/api/orders/my-orders/${userId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

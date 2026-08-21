@@ -73,7 +73,7 @@ function AdminProducts() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/admin/products",
+        "http://https://ecommerce-website-seven-ashen.vercel.app/api/admin/products",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -193,8 +193,8 @@ function AdminProducts() {
       };
 
       const url = editingId
-        ? `http://localhost:5000/api/admin/products/${editingId}`
-        : "http://localhost:5000/api/admin/products";
+        ? `http://https://ecommerce-website-seven-ashen.vercel.app/api/admin/products/${editingId}`
+        : "http://https://ecommerce-website-seven-ashen.vercel.app/api/admin/products";
 
       const response = await fetch(url, {
         method: editingId ? "PUT" : "POST",
@@ -244,7 +244,7 @@ function AdminProducts() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/products/${id}`,
+        `http://https://ecommerce-website-seven-ashen.vercel.app/api/admin/products/${id}`,
         {
           method: "DELETE",
 

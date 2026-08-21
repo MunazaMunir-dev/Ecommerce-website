@@ -20,7 +20,7 @@ function AdminDashboard() {
   // CONFIG
   // =====================================================
 
-  const API_URL = "http://localhost:5000";
+  const API_URL = "http://https://ecommerce-website-seven-ashen.vercel.app";
 
   // =====================================================
   // AUTH

@@ -24,7 +24,7 @@ function AdminCoupons() {
   const fetchCoupons = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/coupons",
+        "http://https://ecommerce-website-seven-ashen.vercel.app/api/coupons",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -70,7 +70,7 @@ function AdminCoupons() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/coupons",
+        "http://https://ecommerce-website-seven-ashen.vercel.app/api/coupons",
         {
           method: "POST",
           headers: {
@@ -140,7 +140,7 @@ function AdminCoupons() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/coupons/${id}`,
+        `http://https://ecommerce-website-seven-ashen.vercel.app/api/coupons/${id}`,
         {
           method: "DELETE",
           headers: {
