@@ -20,8 +20,7 @@ function AdminDashboard() {
   // CONFIG
   // =====================================================
 
-  const API_URL = "http://https://ecommerce-website-seven-ashen.vercel.app";
-
+  const API_URL = "https://ecommerce-website-seven-ashen.vercel.app";
   // =====================================================
   // AUTH
   // =====================================================

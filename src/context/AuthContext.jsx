@@ -24,7 +24,7 @@ export function AuthProvider({ children }) {
   const login = async (email, password) => {
     try {
       const response = await fetch(
-        "http://https://ecommerce-website-seven-ashen.vercel.app/api/auth/login",
+        "https://ecommerce-website-seven-ashen.vercel.app/api/auth/login",
         {
           method: "POST",
           headers: {
@@ -77,7 +77,7 @@ export function AuthProvider({ children }) {
   ) => {
     try {
       const response = await fetch(
-        "http://https://ecommerce-website-seven-ashen.vercel.app/api/auth/signup",
+        "https://ecommerce-website-seven-ashen.vercel.app/api/auth/signup",
         {
           method: "POST",
           headers: {

@@ -25,7 +25,7 @@ function ProductCard({ product }) {
     const checkWishlist = async () => {
       try {
         const response = await fetch(
-          "http://https://ecommerce-website-seven-ashen.vercel.app/api/wishlist",
+          "https://ecommerce-website-seven-ashen.vercel.app/api/wishlist",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -70,8 +70,8 @@ function ProductCard({ product }) {
 
       const response = await fetch(
         isWishlisted
-          ? `http://https://ecommerce-website-seven-ashen.vercel.app/api/wishlist/${product._id}`
-          : "http://https://ecommerce-website-seven-ashen.vercel.app/api/wishlist",
+          ? `https://ecommerce-website-seven-ashen.vercel.app/api/wishlist/${product._id}`
+          : "https://ecommerce-website-seven-ashen.vercel.app/api/wishlist",
         {
           method: isWishlisted ? "DELETE" : "POST",
           headers: {

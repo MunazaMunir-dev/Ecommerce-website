@@ -98,7 +98,7 @@ function Navbar() {
 
     try {
       const response = await fetch(
-        `http://https://ecommerce-website-seven-ashen.vercel.app/api/orders/my-orders/${userId}`,
+        `https://ecommerce-website-seven-ashen.vercel.app/api/orders/my-orders/${userId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

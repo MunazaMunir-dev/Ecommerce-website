@@ -77,7 +77,7 @@ function AdminUsers() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        "http://https://ecommerce-website-seven-ashen.vercel.app/api/admin/users",
+        "https://ecommerce-website-seven-ashen.vercel.app/api/admin/users",
         {
           method: "GET",
           headers: {

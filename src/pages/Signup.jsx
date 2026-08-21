@@ -28,7 +28,7 @@ function Signup() {
 
     try {
       const response = await fetch(
-        "http://https://ecommerce-website-seven-ashen.vercel.app/api/auth/signup",
+        "https://ecommerce-website-seven-ashen.vercel.app/api/auth/signup",
         {
           method: "POST",
           headers: {

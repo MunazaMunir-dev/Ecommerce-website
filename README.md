@@ -265,7 +265,7 @@ http://localhost:5173
 The backend will normally run on:
 
 ```text
-http://https://ecommerce-website-seven-ashen.vercel.app
+https://ecommerce-website-seven-ashen.vercel.app
 ```
 
 ---

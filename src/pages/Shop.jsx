@@ -39,7 +39,7 @@ function Shop() {
         setError("");
 
         const response = await fetch(
-          "http://https://ecommerce-website-seven-ashen.vercel.app/api/products"
+          "https://ecommerce-website-seven-ashen.vercel.app/api/products"
         );
 
         if (!response.ok) {

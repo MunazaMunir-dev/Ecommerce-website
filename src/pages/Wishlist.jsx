@@ -29,7 +29,7 @@ function Wishlist() {
       setError("");
 
       const response = await fetch(
-        "http://https://ecommerce-website-seven-ashen.vercel.app/api/wishlist",
+        "https://ecommerce-website-seven-ashen.vercel.app/api/wishlist",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -70,7 +70,7 @@ function Wishlist() {
 
     try {
       const response = await fetch(
-        `http://https://ecommerce-website-seven-ashen.vercel.app/api/wishlist/${productId}`,
+        `https://ecommerce-website-seven-ashen.vercel.app/api/wishlist/${productId}`,
         {
           method: "DELETE",
           headers: {

@@ -21,7 +21,7 @@ function MyOrders() {
       try {
 
         const response = await fetch(
-          `http://https://ecommerce-website-seven-ashen.vercel.app/api/orders/my-orders/${user.id}`,
+          `https://ecommerce-website-seven-ashen.vercel.app/api/orders/my-orders/${user.id}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

@@ -104,7 +104,7 @@ function Checkout() {
 
     try {
       const response = await fetch(
-        "http://https://ecommerce-website-seven-ashen.vercel.app/api/coupons/validate",
+        "https://ecommerce-website-seven-ashen.vercel.app/api/coupons/validate",
         {
           method: "POST",
 
@@ -265,7 +265,7 @@ function Checkout() {
       // ========================================
 
       const response = await fetch(
-        "http://https://ecommerce-website-seven-ashen.vercel.app/api/orders",
+        "https://ecommerce-website-seven-ashen.vercel.app/api/orders",
         {
           method: "POST",
 
@@ -321,7 +321,7 @@ function Checkout() {
 
       if (paymentMethod === "card") {
         const paymentResponse = await fetch(
-          "http://https://ecommerce-website-seven-ashen.vercel.app/api/payments/create-checkout-session",
+          "https://ecommerce-website-seven-ashen.vercel.app/api/payments/create-checkout-session",
           {
             method: "POST",
 
