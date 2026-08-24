@@ -8,7 +8,7 @@ The project provides a complete shopping experience with authentication, product
 
 ## ✨ Live Demo
 
-🔗 **Live Website:** Add your Vercel deployment link here
+🔗 **Live Website:** https://ecommerce-website-wjdp.vercel.app
 
 🔗 **GitHub Repository:** https://github.com/MunazaMunir-dev/Ecommerce-website
 
