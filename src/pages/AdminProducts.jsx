@@ -37,6 +37,13 @@ function AdminProducts() {
   });
 
   // ======================================================
+  // API
+  // ======================================================
+
+  const API_URL =
+    "https://ecommerce-website-seven-ashen.vercel.app";
+
+  // ======================================================
   // DARK MODE
   // ======================================================
 
@@ -73,7 +80,7 @@ function AdminProducts() {
       }
 
       const response = await fetch(
-        "https://ecommerce-website-seven-ashen.vercel.app/api/admin/products"
+        `${API_URL}/api/admin/products`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -193,8 +200,8 @@ function AdminProducts() {
       };
 
       const url = editingId
-        ? `https://ecommerce-website-seven-ashen.vercel.app/api/admin/products/${editingId}`
-        : "https://ecommerce-website-seven-ashen.vercel.app/api/admin/products";
+        ? `${API_URL}/api/admin/products/${editingId}`
+        : `${API_URL}/api/admin/products`;
 
       const response = await fetch(url, {
         method: editingId ? "PUT" : "POST",
@@ -217,7 +224,6 @@ function AdminProducts() {
 
       closeForm();
       await fetchProducts();
-
     } catch (error) {
       console.error("Save product error:", error);
 
@@ -244,7 +250,7 @@ function AdminProducts() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `https://ecommerce-website-seven-ashen.vercel.app/api/admin/products/${id}`,
+        `${API_URL}/api/admin/products/${id}`,
         {
           method: "DELETE",
 
@@ -267,7 +273,6 @@ function AdminProducts() {
           (product) => product._id !== id
         )
       );
-
     } catch (error) {
       console.error(
         "Delete product error:",
@@ -328,7 +333,8 @@ function AdminProducts() {
       }
 
       if (stockFilter === "Low Stock") {
-        matchesStock = stock > 0 && stock <= 5;
+        matchesStock =
+          stock > 0 && stock <= 5;
       }
 
       if (stockFilter === "Out of Stock") {
@@ -436,7 +442,6 @@ function AdminProducts() {
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-6 py-4">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-
             <div>
               <button
                 onClick={() =>
@@ -452,7 +457,7 @@ function AdminProducts() {
               </button>
 
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-xl bg-black text-white dark:bg-white dark:text-black flex items-center justify-center text-xl">
+                <div className="w-11 h-11 rounded-xl bg-black text-white flex items-center justify-center text-xl">
                   📦
                 </div>
 
@@ -471,7 +476,6 @@ function AdminProducts() {
             </div>
 
             <div className="flex items-center gap-3">
-
               <button
                 onClick={() =>
                   setDarkMode(!darkMode)
@@ -489,18 +493,16 @@ function AdminProducts() {
 
               <button
                 onClick={openAddForm}
-                className="bg-black text-white dark:bg-white dark:text-black px-5 py-2.5 rounded-xl font-semibold hover:opacity-80 transition shadow-sm"
+                className="bg-black text-white px-5 py-2.5 rounded-xl font-semibold hover:opacity-80 transition shadow-sm"
               >
                 + Add Product
               </button>
-
             </div>
           </div>
         </div>
       </header>
 
       <main className="max-w-7xl mx-auto px-5 sm:px-6 py-8">
-
         {/* ==================================================
             ERROR
         ================================================== */}
@@ -556,9 +558,6 @@ function AdminProducts() {
         ================================================== */}
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-
-          {/* TOTAL */}
-
           <div
             className={`border rounded-2xl p-5 ${cardBg}`}
           >
@@ -580,8 +579,6 @@ function AdminProducts() {
               </div>
             </div>
           </div>
-
-          {/* FEATURED */}
 
           <div
             className={`border rounded-2xl p-5 ${cardBg}`}
@@ -605,8 +602,6 @@ function AdminProducts() {
             </div>
           </div>
 
-          {/* LOW STOCK */}
-
           <div
             className={`border rounded-2xl p-5 ${cardBg}`}
           >
@@ -629,8 +624,6 @@ function AdminProducts() {
             </div>
           </div>
 
-          {/* OUT OF STOCK */}
-
           <div
             className={`border rounded-2xl p-5 ${cardBg}`}
           >
@@ -652,7 +645,6 @@ function AdminProducts() {
               </div>
             </div>
           </div>
-
         </div>
 
         {/* ==================================================
@@ -664,10 +656,9 @@ function AdminProducts() {
             className={`border rounded-3xl p-6 sm:p-8 mb-8 shadow-sm ${cardBg}`}
           >
             <div className="flex items-start justify-between mb-7">
-
               <div>
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-black text-white dark:bg-white dark:text-black flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-black text-white flex items-center justify-center">
                     {editingId ? "✏️" : "+"}
                   </div>
 
@@ -704,7 +695,6 @@ function AdminProducts() {
               onSubmit={handleSubmit}
               className="grid grid-cols-1 md:grid-cols-2 gap-5"
             >
-
               {/* NAME */}
 
               <div>
@@ -828,9 +818,7 @@ function AdminProducts() {
 
               {formData.image && (
                 <div className="md:col-span-2">
-                  <p
-                    className={`text-sm font-semibold mb-2`}
-                  >
+                  <p className="text-sm font-semibold mb-2">
                     Image Preview
                   </p>
 
@@ -908,11 +896,10 @@ function AdminProducts() {
               {/* BUTTONS */}
 
               <div className="md:col-span-2 flex flex-col sm:flex-row gap-3 pt-2">
-
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-7 py-3.5 rounded-xl bg-black text-white dark:bg-white dark:text-black font-semibold hover:opacity-80 transition disabled:opacity-50"
+                  className="px-7 py-3.5 rounded-xl bg-black text-white font-semibold hover:opacity-80 transition disabled:opacity-50"
                 >
                   {saving
                     ? "Saving..."
@@ -932,7 +919,6 @@ function AdminProducts() {
                 >
                   Cancel
                 </button>
-
               </div>
             </form>
           </div>
@@ -946,7 +932,6 @@ function AdminProducts() {
           className={`border rounded-2xl p-4 sm:p-5 mb-6 ${cardBg}`}
         >
           <div className="flex flex-col lg:flex-row gap-4">
-
             {/* SEARCH */}
 
             <div className="relative flex-1">
@@ -1013,13 +998,11 @@ function AdminProducts() {
                 Out of Stock
               </option>
             </select>
-
           </div>
 
           {/* RESULTS */}
 
           <div className="flex items-center justify-between mt-4">
-
             <p
               className={`text-sm ${mutedText}`}
             >
@@ -1048,12 +1031,11 @@ function AdminProducts() {
                 Clear Filters
               </button>
             )}
-
           </div>
         </div>
 
         {/* ==================================================
-            EMPTY
+            EMPTY / PRODUCT GRID
         ================================================== */}
 
         {filteredProducts.length === 0 ? (
@@ -1077,18 +1059,13 @@ function AdminProducts() {
 
             <button
               onClick={openAddForm}
-              className="mt-6 bg-black text-white dark:bg-white dark:text-black px-6 py-3 rounded-xl font-semibold"
+              className="mt-6 bg-black text-white px-6 py-3 rounded-xl font-semibold"
             >
               + Add Product
             </button>
           </div>
         ) : (
-          /* ==================================================
-             PRODUCT GRID
-          ================================================== */
-
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-
             {filteredProducts.map(
               (product) => {
                 const stock = Number(
@@ -1107,7 +1084,6 @@ function AdminProducts() {
                     key={product._id}
                     className={`group border rounded-3xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${cardBg}`}
                   >
-
                     {/* IMAGE */}
 
                     <div
@@ -1126,7 +1102,7 @@ function AdminProducts() {
                       {/* FEATURED */}
 
                       {product.featured && (
-                        <span className="absolute top-4 left-4 bg-black text-white dark:bg-white dark:text-black text-xs font-semibold px-3 py-1.5 rounded-full">
+                        <span className="absolute top-4 left-4 bg-black text-white text-xs font-semibold px-3 py-1.5 rounded-full">
                           ⭐ Featured
                         </span>
                       )}
@@ -1153,7 +1129,6 @@ function AdminProducts() {
                     {/* CONTENT */}
 
                     <div className="p-5">
-
                       <p
                         className={`text-xs uppercase tracking-widest font-medium ${mutedText}`}
                       >
@@ -1173,7 +1148,6 @@ function AdminProducts() {
                       {/* PRICE */}
 
                       <div className="flex items-center justify-between mt-5">
-
                         <div>
                           <p
                             className={`text-xs ${mutedText}`}
@@ -1201,7 +1175,6 @@ function AdminProducts() {
                             {product.rating || 0}
                           </p>
                         </div>
-
                       </div>
 
                       {/* STOCK INFO */}
@@ -1235,7 +1208,6 @@ function AdminProducts() {
                       {/* ACTIONS */}
 
                       <div className="grid grid-cols-2 gap-2 mt-4">
-
                         <button
                           onClick={() =>
                             openEditForm(product)
@@ -1259,15 +1231,12 @@ function AdminProducts() {
                         >
                           🗑️ Delete
                         </button>
-
                       </div>
-
                     </div>
                   </div>
                 );
               }
             )}
-
           </div>
         )}
 
@@ -1282,7 +1251,6 @@ function AdminProducts() {
             ShopEase Admin • Product Management
           </p>
         </div>
-
       </main>
     </div>
   );
