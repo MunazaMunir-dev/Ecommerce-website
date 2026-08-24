@@ -1,13 +1,9 @@
 
-import dns from "dns";
 import "dotenv/config";
-
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
-import dotenv from "dotenv";
 
 import authRoutes from "./routes/authRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
@@ -17,7 +13,6 @@ import paymentRoutes from "./routes/paymentRoutes.js";
 import reviewRoutes from "./routes/reviewRoutes.js";
 import wishlistRoutes from "./routes/wishlistRoutes.js";
 import couponRoutes from "./routes/couponRoutes.js";
-dotenv.config();
 
 const app = express();
 
@@ -27,6 +22,61 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+
+// ========================================
+// MONGODB CONNECTION
+// ========================================
+
+let isConnected = false;
+
+const connectDB = async () => {
+  if (isConnected && mongoose.connection.readyState === 1) {
+    return;
+  }
+
+  if (!process.env.MONGO_URI) {
+    throw new Error("MONGO_URI is not defined");
+  }
+
+  try {
+    await mongoose.connect(process.env.MONGO_URI, {
+      serverSelectionTimeoutMS: 10000,
+    });
+
+    isConnected = true;
+
+    console.log("MongoDB connected successfully ✅");
+  } catch (error) {
+    isConnected = false;
+
+    console.error("MongoDB connection failed ❌");
+    console.error("NAME:", error.name);
+    console.error("MESSAGE:", error.message);
+    console.error("CODE:", error.code);
+
+    throw error;
+  }
+};
+
+// ========================================
+// DATABASE MIDDLEWARE
+// ========================================
+
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error("DATABASE MIDDLEWARE ERROR:", error);
+
+    res.status(500).json({
+      message: "Database connection failed",
+      error: error.message,
+      name: error.name,
+      code: error.code || null,
+    });
+  }
+});
 
 // ========================================
 // ROUTES
@@ -40,23 +90,6 @@ app.use("/api/payments", paymentRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/wishlist", wishlistRoutes);
 app.use("/api/coupons", couponRoutes);
-// ========================================
-// MONGODB CONNECTION
-// ========================================
-
-mongoose
-  .connect(process.env.MONGO_URI, {
-    serverSelectionTimeoutMS: 10000,
-  })
-  .then(() => {
-    console.log("MongoDB connected successfully ✅");
-  })
-  .catch((error) => {
-    console.error("MongoDB connection failed ❌");
-    console.error("NAME:", error.name);
-    console.error("MESSAGE:", error.message);
-    console.error("CODE:", error.code);
-  });
 
 // ========================================
 // TEST ROUTE
@@ -65,12 +98,17 @@ mongoose
 app.get("/", (req, res) => {
   res.json({
     message: "ShopEase API is running 🚀",
+    database:
+      mongoose.connection.readyState === 1
+        ? "connected"
+        : "disconnected",
   });
 });
 
 // ========================================
-// SERVER
+// LOCAL SERVER
 // ========================================
+
 const PORT = process.env.PORT || 5000;
 
 if (process.env.NODE_ENV !== "production") {
@@ -80,4 +118,3 @@ if (process.env.NODE_ENV !== "production") {
 }
 
 export default app;
-
